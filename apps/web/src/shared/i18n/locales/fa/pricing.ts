@@ -43,7 +43,7 @@ export default {
   'pricing.match.canonical': 'نام استاندارد',
   'pricing.match.normalized': 'با نادیده گرفتن بزرگی حروف و جداکننده‌ها',
   'pricing.match.date_stripped': 'با نادیده گرفتن تاریخ انتشار',
-  'pricing.match.alias': 'نام مستعار شناور',
+  'pricing.match.alias': 'نام سفارشی شناور',
   'pricing.match.linked': 'ارتباط دستی',
   'pricing.match.tip': 'شیوهٔ تطبیق: {kind}',
   'pricing.rate.prompt': 'ورودی',

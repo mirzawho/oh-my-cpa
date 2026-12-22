@@ -26,30 +26,19 @@ export interface NoticeProps {
 }
 
 /**
- * The tone as a status code. It is the same four words in every reading language, the way a log
- * level or an HTTP status is: a label that changed with the language would be one more thing to
- * translate and one less thing to recognise at a glance or to search a screenshot for.
- */
-const TONE_CODES: Record<NoticeTone, string> = {
-  info: 'INFO',
-  warning: 'WARNING',
-  error: 'ERROR',
-  success: 'SUCCESS',
-};
-
-/**
  * Drawn as a callout rather than a boxed banner: a 2px rule in the tone's colour, the tone's code
  * on its own line in the console's small label type, then the sentence at the full measure. The
  * code carries the tone, so it never rests on colour.
  */
 export const Notice: React.FC<NoticeProps> = ({ tone, title, description, action, icon, onClose, className, 'data-testid': testId }) => {
   const t = useT();
+  const toneLabel = tone === 'info' ? t('common.notice_info') : tone === 'warning' ? t('common.notice_warning') : tone.toUpperCase();
   return (
     <div role="alert" className={['omc-notice', `is-${tone}`, onClose && 'is-closable', className].filter(Boolean).join(' ')} data-testid={testId}>
       <div className="omc-notice-main">
         <span className="omc-notice-label">
           {icon && <span className="omc-notice-icon" aria-hidden="true">{icon}</span>}
-          <span className="glyph-label">{TONE_CODES[tone]}</span>
+          <span className="glyph-label">{toneLabel}</span>
         </span>
         {/* One layout for every notice: the headline, and its detail under it when it has one, so a
             failure with a reason reads no louder than the same failure without. */}

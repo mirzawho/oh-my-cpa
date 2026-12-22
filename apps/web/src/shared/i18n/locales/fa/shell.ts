@@ -2,6 +2,8 @@ import type { Translation } from '../../catalog';
 import type source from '../zh/shell';
 
 export default {
+  'common.notice_info': 'اطلاع',
+  'common.notice_warning': 'هشدار',
   'route_error.diagnostics': 'اطلاعات عیب‌یابی خطا',
   'route_error.copy': 'کپی اطلاعات عیب‌یابی',
   'route_error.type': 'نوع خطا',

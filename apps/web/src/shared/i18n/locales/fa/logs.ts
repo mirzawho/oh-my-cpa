@@ -152,7 +152,7 @@ export default {
   'audit.action.oauth.start': 'شروع ورود OAuth',
   'audit.action.oauth.callback': 'تکمیل فراخوان بازگشتی OAuth',
   'audit.action.oauth.cancel': 'لغو ورود OAuth',
-  'audit.action.oauth_model_alias.update': 'به‌روزرسانی نام‌های مستعار مدل OAuth',
+  'audit.action.oauth_model_alias.update': 'به‌روزرسانی نام‌های سفارشی مدل OAuth',
   'audit.action.oauth_excluded_models.update': 'به‌روزرسانی قواعد حذف مدل‌های OAuth',
   'audit.action.oauth_request_scoped_errors.update': 'به‌روزرسانی قوانین خطای OAuth',
   'audit.action.model_catalog.refresh': 'تازه‌سازی فهرست مدل‌های CPA',

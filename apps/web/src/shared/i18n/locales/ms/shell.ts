@@ -2,6 +2,8 @@ import type { Translation } from '../../catalog';
 import type source from '../zh/shell';
 
 export default {
+  'common.notice_info': 'INFO',
+  'common.notice_warning': 'WARNING',
   "route_error.diagnostics": "Diagnostik ralat",
   "route_error.copy": "Salin diagnostik",
   "route_error.type": "Jenis ralat",

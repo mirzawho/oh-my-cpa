@@ -2,6 +2,8 @@ import type { Translation } from '../../catalog';
 import type source from '../zh/shell';
 
 export default {
+  'common.notice_info': 'INFO',
+  'common.notice_warning': 'WARNING',
   'route_error.diagnostics': 'Chẩn đoán lỗi',
   'route_error.copy': 'Sao chép chẩn đoán',
   'route_error.type': 'Loại lỗi',
