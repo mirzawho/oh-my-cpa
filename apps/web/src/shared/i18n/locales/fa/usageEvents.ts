@@ -325,7 +325,7 @@ export default {
   'events.export_failed': 'خروجی گرفتن انجام نشد',
   'events.export_truncated': '{total} درخواست انتخاب شده؛ تصویر شامل {n} مورد جدیدتر است.',
   'events.export_provider_unresolved': 'نام ارائه‌دهندگان تأیید نشده است: فهرست ارائه‌دهندگان خوانده نشد، بنابراین خروجی از برچسب ثبت‌شده در CPA استفاده می‌کند. خواندن را دوباره امتحان کنید یا ستون ارائه‌دهنده را پنهان کنید.',
-  'events.export_detail_account': 'نام حساب‌های OAuth',
+  'events.export_detail_account': 'حساب‌های OAuth و شناسه‌های حساب',
   'events.export_detail_keys': 'کلیدها',
   'events.export_detail_request_id': 'شناسه‌های درخواست',
   'events.export_mask_columns': 'حذف اطلاعات حساس کل ستون',

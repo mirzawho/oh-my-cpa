@@ -16,8 +16,9 @@ not enforce them, and a translator who settles one moves it up.
 
 ## Persian terminology
 
-Terms for `fa`, reviewed by the native Persian-speaking repository owner. A credential is not necessarily an API key;
-quota, rate limit, balance and credit are distinct. Preserve technical identifiers and brands.
+Terms for `fa`, reviewed by the native Persian-speaking repository owner. A credential is not
+necessarily an API key; quota, rate limit, balance and credit are distinct. Preserve technical
+identifiers and brands. New entries added while synchronizing upstream still need native review.
 
 | Concept | Persian |
 | --- | --- |
@@ -45,8 +46,7 @@ quota, rate limit, balance and credit are distinct. Preserve technical identifie
 | locked price / estimated cost / actual usage | قیمت تثبیت‌شده / هزینهٔ برآوردی / مصرف واقعی |
 
 Credential warmup, cooldown, session affinity, failover and BYOK depend on their actual workflows;
-do not conflate them with timeout,
-fallback or ordinary sign-in.
+do not conflate them with timeout, fallback or ordinary sign-in.
 
 ## Enforced
 
