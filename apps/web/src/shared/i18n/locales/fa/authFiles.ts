@@ -56,7 +56,6 @@ export default {
   'af.identity_missing': 'اطلاعات هویت ارائه نشده است',
   'af.download_credential': 'دانلود اطلاعات احراز هویت',
   'af.delete_credential': 'حذف اطلاعات احراز هویت',
-  'af.drawer_title': 'جزئیات و پیکربندی فایل احراز هویت',
   'af.fields_title': 'اطلاعات اصلی',
   'af.field_priority': 'اولویت',
   'af.field_weight': 'وزن',

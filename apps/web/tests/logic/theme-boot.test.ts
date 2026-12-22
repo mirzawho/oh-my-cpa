@@ -1590,7 +1590,7 @@ test('a label beside a glyph trims its half-leading so the word centres on the c
     'shared/components/common/ChartLegend.tsx': /lineSlotChildren\(item\.content,\s*'glyph-label'\)/,
     'shared/components/common/ProviderFilterTabs.tsx': /glyph-label/,
     'shared/components/common/PanelTitle.tsx': /glyph-label/,
-    'shared/components/feedback/Notice.tsx': /className="glyph-label">\{TONE_CODES\[tone\]\}<\/span>/,
+    'shared/components/feedback/Notice.tsx': /className="glyph-label">\{toneLabel\}<\/span>/,
     'shared/components/workspace/ComposerPicker.tsx': /glyph-label is-clipped/,
   };
   const missing = Object.entries(appliesTheLabel)

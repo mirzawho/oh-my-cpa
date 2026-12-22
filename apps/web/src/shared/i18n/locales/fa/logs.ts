@@ -138,6 +138,7 @@ export default {
   'audit.action.provider.reveal_keys': 'نمایش مقدار کامل کلیدهای ارائه‌دهنده',
   'audit.action.provider.probe': 'آزمایش اتصال ارائه‌دهنده',
   'audit.action.provider.balance_check': 'بررسی موجودی و سقف‌های ارائه‌دهنده',
+  'audit.action.provider.pending_remap.resolve': 'رفع نگاشت معلق ارائه‌دهنده',
   'audit.action.auth_file.delete': 'حذف فایل احراز هویت',
   'audit.action.auth_file.download': 'دانلود فایل احراز هویت',
   'audit.action.auth_file.fields_read': 'خواندن فیلدهای اطلاعات احراز هویت',

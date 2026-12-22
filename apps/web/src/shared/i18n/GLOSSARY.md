@@ -16,7 +16,7 @@ not enforce them, and a translator who settles one moves it up.
 
 ## Persian terminology
 
-Working terms for `fa`, pending native-reader review. A credential is not necessarily an API key;
+Terms for `fa`, reviewed by the native Persian-speaking repository owner. A credential is not necessarily an API key;
 quota, rate limit, balance and credit are distinct. Preserve technical identifiers and brands.
 
 | Concept | Persian |
@@ -25,7 +25,10 @@ quota, rate limit, balance and credit are distinct. Preserve technical identifie
 | provider / upstream | ارائه‌دهنده / بالادست |
 | credential / API key | اطلاعات احراز هویت / کلید API |
 | authentication / authorization | احراز هویت / مجوزدهی |
-| model alias / model ID | نام مستعار مدل / شناسهٔ مدل |
+| model alias / model ID | نام سفارشی مدل / شناسهٔ مدل |
+| request header | Header درخواست |
+| inherit | طبق تنظیمات اصلی |
+| tokens / requests per minute (TPM / RPM) | توکن در دقیقه / درخواست در دقیقه |
 | request / response | درخواست / پاسخ |
 | quota / rate limit | سهمیه / محدودیت نرخ |
 | reset credit / balance | اعتبار بازنشانی / موجودی |
@@ -41,8 +44,8 @@ quota, rate limit, balance and credit are distinct. Preserve technical identifie
 | cache hit rate / uncached tokens | نرخ برخورد کش / توکن‌های کش‌نشده |
 | locked price / estimated cost / actual usage | قیمت تثبیت‌شده / هزینهٔ برآوردی / مصرف واقعی |
 
-Review with a native reader: the most natural terms for credential warmup, cooldown, session
-affinity, failover and BYOK depend on their actual workflows; do not conflate them with timeout,
+Credential warmup, cooldown, session affinity, failover and BYOK depend on their actual workflows;
+do not conflate them with timeout,
 fallback or ordinary sign-in.
 
 ## Enforced

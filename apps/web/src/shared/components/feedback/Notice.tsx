@@ -26,9 +26,9 @@ export interface NoticeProps {
 }
 
 /**
- * Drawn as a callout rather than a boxed banner: a 2px rule in the tone's colour, the tone's code
+ * Drawn as a callout rather than a boxed banner: a 2px rule in the tone's colour, the tone's label
  * on its own line in the console's small label type, then the sentence at the full measure. The
- * code carries the tone, so it never rests on colour.
+ * label carries the tone, so it never rests on colour.
  */
 export const Notice: React.FC<NoticeProps> = ({ tone, title, description, action, icon, onClose, className, 'data-testid': testId }) => {
   const t = useT();
