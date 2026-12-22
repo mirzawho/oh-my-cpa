@@ -4,6 +4,7 @@ import type { StatusTone } from '../../../shared/components/common/StatusLabel';
 import type { QuotaWindow } from '../../../shared/types/quota';
 import type { WarmupCatalog, WarmupCatalogAccount, WarmupRun, WarmupTask, WarmupTrigger } from '../../../shared/types/warmup';
 import { QUOTA_GROUP_LABEL_SEPARATOR } from '../../quota/quotaWindowSelection';
+import { getDateTimeFormatter } from '../../../shared/utils/dateTimeFormat';
 import { inferQuotaWindowKind, quotaDetailWindowFullName, quotaDetailWindowName } from '../credentialSections';
 
 /** How the warmup drawer and a credential's warmup popover word and colour a run and its task. */
@@ -33,9 +34,9 @@ export function formatInstant(iso: string | null | undefined, timeZone: string, 
   if (Number.isNaN(ms)) return iso;
   const options: Intl.DateTimeFormatOptions = { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' };
   try {
-    return new Intl.DateTimeFormat(locale, { ...options, timeZone: timeZone || 'UTC' }).format(ms);
+    return getDateTimeFormatter(locale, { ...options, timeZone: timeZone || 'UTC' }).format(ms);
   } catch {
-    return new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' }).format(ms);
+    return getDateTimeFormatter(locale, { ...options, timeZone: 'UTC' }).format(ms);
   }
 }
 

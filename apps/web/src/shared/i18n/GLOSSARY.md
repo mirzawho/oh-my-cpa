@@ -14,6 +14,37 @@ an unrelated word (for example, `zh-Hant` avoids enforcing `型別` because `模
 Rows under **Under review** record splits still waiting on a native reader to settle; the gate does
 not enforce them, and a translator who settles one moves it up.
 
+## Persian terminology
+
+Working terms for `fa`, pending native-reader review. A credential is not necessarily an API key;
+quota, rate limit, balance and credit are distinct. Preserve technical identifiers and brands.
+
+| Concept | Persian |
+| --- | --- |
+| dashboard | داشبورد |
+| provider / upstream | ارائه‌دهنده / بالادست |
+| credential / API key | اطلاعات احراز هویت / کلید API |
+| authentication / authorization | احراز هویت / مجوزدهی |
+| model alias / model ID | نام مستعار مدل / شناسهٔ مدل |
+| request / response | درخواست / پاسخ |
+| quota / rate limit | سهمیه / محدودیت نرخ |
+| reset credit / balance | اعتبار بازنشانی / موجودی |
+| routing / fallback | مسیریابی / جایگزین |
+| cached / reasoning tokens | توکن‌های کش‌شده / توکن‌های استدلال |
+| pricing / cost | قیمت‌گذاری / هزینه |
+| configuration / settings | پیکربندی / تنظیمات |
+| agent / plugin | ایجنت / افزونه |
+| audit trail / request records | سوابق ممیزی / سوابق درخواست‌ها |
+| data retention | نگهداری داده‌ها |
+| credential warmup / cooldown / timeout | آماده‌سازی / دورهٔ انتظار / مهلت پاسخ |
+| session affinity / failover / BYOK | وابستگی نشست / انتقال هنگام خرابی / استفاده از کلید شخصی |
+| cache hit rate / uncached tokens | نرخ برخورد کش / توکن‌های کش‌نشده |
+| locked price / estimated cost / actual usage | قیمت تثبیت‌شده / هزینهٔ برآوردی / مصرف واقعی |
+
+Review with a native reader: the most natural terms for credential warmup, cooldown, session
+affinity, failover and BYOK depend on their actual workflows; do not conflate them with timeout,
+fallback or ordinary sign-in.
+
 ## Enforced
 
 | Language | Concept | Use | Not | Why |
