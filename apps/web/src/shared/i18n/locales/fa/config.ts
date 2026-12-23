@@ -498,7 +498,7 @@ export default {
   'cfg.f_claude_oauth_create_api_key_desc': 'در ورودهای جدید Claude OAuth دامنهٔ org:create_api_key را اضافه می‌کند تا ایجاد کلید API از مجوز ممکن شود',
   'cfg.f_claude_tool_search': 'جست‌وجوی ابزار Claude',
   'cfg.f_claude_server_side_fallback': 'جایگزین سمت سرور Claude',
-  'cfg.f_claude_server_side_fallback_desc': 'وقتی بدنهٔ درخواست و قوانین محتوا جایگزینی تعیین نکرده‌اند، جایگزین رد پاسخ سمت سرور Anthropic را به درخواست‌های دارای پوشش هویت اضافه می‌کند (فعلاً claude-opus-5-5 -> claude-opus-4-8 و claude-fable-5-1 -> claude-opus-5)',
+  'cfg.f_claude_server_side_fallback_desc': 'وقتی بدنهٔ درخواست و قوانین محتوا جایگزینی تعیین نکرده‌اند، جایگزین رد پاسخ سمت سرور Anthropic را به درخواست‌های دارای پوشش هویت اضافه می‌کند (فعلاً claude-opus-5-5 و claude-opus-5-6 -> claude-opus-4-8؛ claude-fable-5-1 -> claude-opus-5)',
   'cfg.f_claude_upstream_request_compression': 'فشرده‌سازی درخواست بالادست',
   'cfg.f_claude_upstream_request_compression_desc': 'فقط بدنه‌های حداقل 4096 بایتی به https://api.anthropic.com را با gzip فشرده می‌کند (URL پایهٔ سفارشی هرگز فشرده نمی‌شود)؛ در صورت رد، یک بار بدون فشرده‌سازی تلاش می‌کند',
   'cfg.f_claude_session_date_pin': 'نگهداری تاریخ ثابت نشست (روز)',
