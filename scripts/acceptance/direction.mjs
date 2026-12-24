@@ -75,10 +75,20 @@ export async function runDirectionAcceptance({ browser, appURL, storageState, ch
       await page.getByRole('option', { name: /English/ }).click();
       await page.locator('html[lang="en"][dir="rtl"]').waitFor();
       check(`returning to English restores its saved RTL choice (${mode}, ${viewport.width})`, await rtl.getAttribute('aria-checked') === 'true');
+      await settings.getByRole('combobox', { name: 'Language', exact: true }).click();
+      await page.getByRole('option', { name: /فارسی/ }).click();
+      await page.locator('html[lang="fa-IR"][dir="rtl"]').waitFor();
+      const persianDirection = settings.getByRole('radiogroup', { name: 'جهت نمایش', exact: true });
+      await persianDirection.getByRole('radio', { name: 'چپ‌به‌راست', exact: true }).click();
+      await page.locator('html[dir="ltr"]').waitFor();
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await page.locator('html[lang="fa-IR"][dir="ltr"]').waitFor();
+      check(`Persian direction override survives reload (${mode}, ${viewport.width})`, true);
+      await persianDirection.getByRole('radio', { name: 'راست‌به‌چپ', exact: true }).click();
       for (const [route, ready] of routes) {
         await page.goto(`${appURL}${route}`, { waitUntil: 'domcontentloaded' });
         await page.locator(ready).first().waitFor({ state: 'visible' });
-        check(`RTL preference reaches the document on ${route} (${mode})`, await page.locator('html[lang="en"][dir="rtl"]').count() === 1);
+        check(`Persian catalog and RTL reach ${route} (${mode})`, await page.locator('html[lang="fa-IR"][dir="rtl"]').count() === 1);
         check(`RTL ${route} uses the requested theme (${mode})`, await page.locator(`html[data-theme-mode="${mode}"]`).count() === 1);
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
         check(`RTL ${route} fits its viewport (${mode})`, !overflow);
@@ -91,15 +101,18 @@ export async function runDirectionAcceptance({ browser, appURL, storageState, ch
           const navigationGlyph = page.locator('.app-header .rtl-mirror').first();
           check(`RTL navigation glyphs mirror without transforming their controls (${mode}, ${viewport.width})`, await navigationGlyph.evaluate(node => getComputedStyle(node).scale) === '-1 1');
           if (viewport.width <= 900) {
-            await page.getByRole('button', { name: 'Open navigation' }).click();
-            const navigation = page.getByRole('dialog', { name: 'Navigation' });
+            await page.getByRole('button', { name: 'باز کردن ناوبری' }).click();
+            const navigation = page.getByRole('dialog', { name: 'ناوبری' });
             await navigation.waitFor({ state: 'visible' });
             check(`RTL phone navigation opens on the right (${mode})`, await navigation.getAttribute('data-side') === 'right');
             await page.keyboard.press('Escape');
             await navigation.waitFor({ state: 'hidden' });
           }
           fs.mkdirSync(artifactDirectory, { recursive: true });
-          await page.screenshot({ path: path.join(artifactDirectory, `rtl-dashboard-${mode}-${viewport.width}.png`) });
+          await page.screenshot({ path: path.join(artifactDirectory, `fa-dashboard-${mode}-${viewport.width}.png`) });
+        }
+        if (route === '/pricing' || route === '/omc-settings' || route === '/usage/events') {
+          await page.screenshot({ path: path.join(artifactDirectory, `fa-${route.split('/').filter(Boolean).join('-')}-${mode}-${viewport.width}.png`) });
         }
       }
       // Dispose the authenticated tree before withdrawing its cookie: its pending preference
@@ -111,9 +124,33 @@ export async function runDirectionAcceptance({ browser, appURL, storageState, ch
       network.expect({ kind: 'console', url: new RegExp(`^${appURL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/api/v1/preferences$`), message: /^Failed to load resource: the server responded with a status of 401 \(Unauthorized\)$/, count: 1 });
       await page.goto(`${appURL}/dashboard`, { waitUntil: 'domcontentloaded' });
       await page.locator('input[type="password"]').waitFor({ state: 'visible' });
-      check(`sign-in resolves RTL before authentication (${mode}, ${viewport.width})`, await page.locator('html[lang="en"][dir="rtl"]').count() === 1);
+      check(`Persian sign-in resolves RTL before authentication (${mode}, ${viewport.width})`, await page.locator('html[lang="fa-IR"][dir="rtl"]').count() === 1);
       check(`sign-in keeps its credential field LTR (${mode}, ${viewport.width})`, await page.locator('input[type="password"]').getAttribute('dir') === 'ltr');
       check(`RTL sign-in fits its viewport (${mode}, ${viewport.width})`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.getByRole('heading', { name: 'ورود به Oh My CPA', exact: true }).waitFor({ state: 'visible' });
+      await page.waitForFunction(() => {
+        const heading = document.querySelector('h1');
+        return heading && (heading.querySelector('[aria-hidden="true"]')?.textContent ?? heading.textContent) === 'ورود به Oh My CPA';
+      });
+      await page.getByRole('button', { name: 'ورود', exact: true }).waitFor({ state: 'visible' });
+      await page.screenshot({ path: path.join(artifactDirectory, `fa-login-${mode}-${viewport.width}.png`) });
+      // A deferred-language sign-in remount can repeat the same unauthenticated bootstrap probe.
+      // Admit only actual 401 responses during these signed-out language switches.
+      const expectSignedOutProbe = response => {
+        if (response.url() === `${appURL}/api/v1/preferences` && response.status() === 401) {
+          network.expect({ kind: 'console', url: new RegExp(`^${response.url().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`), message: /^Failed to load resource: the server responded with a status of 401 \(Unauthorized\)$/, count: 1 });
+        }
+      };
+      page.on('response', expectSignedOutProbe);
+      await page.getByRole('button', { name: 'زبان', exact: true }).click();
+      await page.getByRole('menuitemradio', { name: /English/ }).click();
+      await page.locator('html[lang="en"][dir="rtl"]').waitFor();
+      await page.getByRole('button', { name: 'Language', exact: true }).click();
+      await page.getByRole('menuitemradio', { name: /فارسی/ }).click();
+      await page.locator('html[lang="fa-IR"][dir="rtl"]').waitFor();
+      check(`Persian is selectable on sign-in (${mode}, ${viewport.width})`, true);
+      page.off('response', expectSignedOutProbe);
       check(`RTL route checks have no unexpected browser or network failures (${mode})`, network.unexpected().length === 0, JSON.stringify(network.unexpected()));
     } finally {
       await context.close();

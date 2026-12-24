@@ -79,6 +79,40 @@ function rtlLanguageForTest(id: Lang, registry: readonly LanguageOption[] = LANG
 }
 
 describe('effective reading direction', () => {
+  it('loads the production Persian catalog, switches direction and retains per-language overrides on remount', async () => {
+    function PersianProbe() {
+      const { lang, setLang, setDirection, t } = useI18n();
+      return <>
+        <output aria-label="Translation">{t('common.save')}</output>
+        <output aria-label="Direction">{useDirection()}</output>
+        <button onClick={() => setLang(lang === 'fa' ? 'en' : 'fa')}>Switch</button>
+        <button onClick={() => setDirection('ltr')}>Override</button>
+        <button onClick={() => setDirection(undefined)}>Default</button>
+      </>;
+    }
+    window.__OMCPA_CONFIG__ = { defaultLanguage: 'fa' };
+    localStorage.removeItem('omc-lang');
+    const tree = <I18nProvider><ConsoleDirectionProvider><PersianProbe /></ConsoleDirectionProvider></I18nProvider>;
+    const view = render(tree);
+    await waitFor(() => expect(screen.getByLabelText('Translation').textContent).toBe('ذخیره'));
+    expect(document.documentElement.lang).toBe('fa-IR');
+    expect(screen.getByLabelText('Direction').textContent).toBe('rtl');
+    fireEvent.click(screen.getByRole('button', { name: 'Override' }));
+    expect(document.documentElement.dir).toBe('ltr');
+    fireEvent.click(screen.getByRole('button', { name: 'Switch' }));
+    await waitFor(() => expect(document.documentElement.lang).toBe('en'));
+    fireEvent.click(screen.getByRole('button', { name: 'Switch' }));
+    await waitFor(() => expect(document.documentElement.lang).toBe('fa-IR'));
+    expect(document.documentElement.dir).toBe('ltr');
+    expect(localStorage.getItem('omc-lang')).toBe('fa');
+    view.unmount();
+    render(tree);
+    await waitFor(() => expect(document.documentElement.lang).toBe('fa-IR'));
+    expect(document.documentElement.dir).toBe('ltr');
+    fireEvent.click(screen.getByRole('button', { name: 'Default' }));
+    expect(document.documentElement.dir).toBe('rtl');
+  });
+
   it('remeasures the sign-in artwork when direction moves its unchanged stage', async () => {
     const resize = vi.fn();
     vi.spyOn(signalPainter, 'createSignalPainter').mockReturnValue({ resize, paint: vi.fn(), setInks: vi.fn(), dispose: vi.fn() });

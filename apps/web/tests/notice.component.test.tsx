@@ -14,6 +14,14 @@ describe('Notice', () => {
     expect(notice.textContent).toBe('WARNINGPlugins are offInstalled plugins do not run.');
   });
 
+  it('localizes informational and warning labels in Persian', async () => {
+    window.localStorage.setItem('omc-lang', 'fa');
+    const { rerender } = render(<I18nProvider><Notice tone="info" title="Message" /></I18nProvider>);
+    expect((await screen.findByRole('alert')).textContent).toBe('اطلاعMessage');
+    rerender(<I18nProvider><Notice tone="warning" title="Message" /></I18nProvider>);
+    expect(screen.getByRole('alert').textContent).toBe('هشدارMessage');
+  });
+
   it('promotes a lone description to the headline', () => {
     render(<I18nProvider><Notice tone="info" description="Unsaved rules stay in this tab." /></I18nProvider>);
 

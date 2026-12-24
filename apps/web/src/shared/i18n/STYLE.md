@@ -47,6 +47,13 @@ does and what a control changes; it does not congratulate, apologise, or explain
   writes `ещё` and `она` as they read). Keep literal YAML values (`5m`, `1h`, `proactive`, `lazy`),
   product names, and protocol acronyms untranslated (`OAuth`, `SSE`, `MCP`, `WAL`); `GLOSSARY.md`
   lists the settled terms.
+- `fa`: Write concise, professional Persian addressed to the operator. Use Persian `ی` and `ک`,
+  standard punctuation and zero-width non-joiners where required (`مدل‌ها`, `می‌شود`). Keep
+  product names, identifiers, configuration literals and protocol acronyms unchanged. Use Persian
+  digits for quantities in natural prose where the formatter owns the number; keep technical
+  metrics, identifiers and machine-readable values in their existing Latin-digit format. Dates
+  retain the Gregorian calendar and the configured time zone. See `GLOSSARY.md` for terminology.
+  Translations require review by a native Persian reader.
 
 ## What a sentence may contain
 

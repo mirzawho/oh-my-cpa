@@ -2,6 +2,8 @@ import type { Translation } from '../../catalog';
 import type source from '../zh/shell';
 
 export default {
+  'common.notice_info': 'INFO',
+  'common.notice_warning': 'WARNING',
   "route_error.diagnostics": "錯誤診斷",
   "route_error.copy": "複製診斷資訊",
   "route_error.type": "錯誤類型",

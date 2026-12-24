@@ -1,4 +1,6 @@
 export default {
+  'common.notice_info': 'INFO',
+  'common.notice_warning': 'WARNING',
   'route_error.diagnostics': '错误诊断',
   'route_error.copy': '复制诊断信息',
   'route_error.type': '错误类型',

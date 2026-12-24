@@ -73,6 +73,12 @@ capabilities; other families are not, so adding the sentence is part of the serv
    it. Counting numbers in tables and charts do not — `apps/web/src/shared/types/tokenDisplay.ts` groups them
    the same way in every language, for the reason `GLOSSARY.md` gives.
 
+Persian (`fa`, `fa-IR`) defaults to RTL. Prose ICU counts use Persian digits; interpolated strings
+retain the caller's formatting, and technical readouts keep Latin digits. Localized dates use the
+shared Gregorian formatter, including calendar labels, warmup times and conversation exports;
+selecting Persian does not change the time zone, billing periods or currency. Vazirmatn can be
+selected from the existing local/self-hosted font library, without a required font download.
+
 ## Direction and bidirectional content
 
 `LanguageOption.dir` is the default direction of each language; never infer it from a language id.
