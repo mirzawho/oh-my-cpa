@@ -184,7 +184,7 @@
 
 .edit-frame {
   width: min(100%, 560px);
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 /* ── setup ─────────────────────────────────────────────────────────────────── */
@@ -313,6 +313,8 @@
 }
 
 .inspect-model {
+  direction: ltr;
+  unicode-bidi: isolate;
   color: var(--fg);
   font-family: var(--font-mono);
   font-size: var(--text-body);

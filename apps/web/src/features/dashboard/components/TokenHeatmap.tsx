@@ -5,7 +5,7 @@ import { Segmented } from '@/shared/components/ui/segmented';
 import { TooltipContent, TooltipReadout, TooltipRoot } from '@/shared/components/ui/tooltip';
 import { RightOutlined } from '../../../shared/components/icons';
 import { ApiError } from '../../../shared/api/client';
-import { usePreference } from '../../../shared/hooks/usePreference';
+import { useLocalPreference } from '../../../shared/hooks/useLocalPreference';
 import { useIsRouteActive } from '../../../shared/performance/routeContract';
 import { sharedResizeObserverHub } from '../../../shared/performance/resizeObserverHub';
 import { useSwrQuery } from '../../../shared/performance/swrContract';
@@ -184,7 +184,7 @@ export const HeatmapTooltipContent: React.FC<{
         isRecorded && showLink ? (
           <Link className="heatmap-tip-link inline-flex items-center gap-1" to={href}>
             {t('dash.heatmap.open_requests')}
-            <RightOutlined className="heatmap-tip-link-icon" />
+            <RightOutlined className="rtl-mirror heatmap-tip-link-icon" />
           </Link>
         ) : undefined
       }
@@ -422,7 +422,7 @@ export const TokenHeatmap: React.FC = React.memo(function TokenHeatmap() {
   const timezone = useTimeZone();
   const isRouteActive = useIsRouteActive();
   const parseView = React.useRef(parseHeatmapView).current;
-  const viewPref = usePreference<HeatmapView>(HEATMAP_VIEW_PREFERENCE, DEFAULT_HEATMAP_VIEW, parseView);
+  const viewPref = useLocalPreference<HeatmapView>(HEATMAP_VIEW_PREFERENCE, DEFAULT_HEATMAP_VIEW, parseView);
   const view = viewPref.value;
   // Never mount the lazy 3D surface until its chunk has resolved so a failed import keeps Grid live.
   const [viewPhase, setViewPhase] = React.useState<HeatmapViewPhase>(
@@ -1116,7 +1116,7 @@ export const TokenHeatmap: React.FC = React.memo(function TokenHeatmap() {
 
           {/* Shared locked-geometry stage: 2D grid and 3D canvas occupy the exact same rectangle so
               switching views causes zero width/height shift and can cross-morph cleanly in place. */}
-          <div className="heatmap-stage" ref={stageRef}>
+          <div className="heatmap-stage" ref={stageRef} dir="ltr">
             {showGrid && (
               /* The week count travels as a custom property on the scroll container, so the grid, the
                  weekday gutter and the month axis all build the same tracks from one value. */

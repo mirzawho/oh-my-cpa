@@ -31,6 +31,7 @@ import { BrandArtwork } from './BrandArtwork';
 import { AttentionDot, FlaggedMark } from './AttentionDot';
 import { OverlayScrollArea } from './OverlayScrollArea';
 import { useT } from '../../i18n';
+import { useDirection } from '../ui/direction';
 import { CommandLauncher } from '../../../features/command/CommandLauncher';
 import { PricingEditorProvider } from '../../../features/pricing/components/PricingEditorContext';
 import { useToast } from '../feedback';
@@ -48,6 +49,7 @@ import {
 import { useTimeZone } from '../../utils/TimeZoneProvider';
 import { collectPluginPages, PLUGIN_PAGE_ROUTE_PREFIX } from '../../../features/plugins/components/pluginPages';
 import { clearMirroredCPAMCCredential } from '../../../features/plugins/components/pluginHostCredential';
+import { clearPersistedQueryCache } from '../../api/queryPersistence';
 import { buildNavGroups } from './navigation';
 import {
   DEFAULT_FOLDED_NAV,
@@ -62,7 +64,7 @@ import {
   type NavEntry,
   type NavGroup,
 } from '../../types/sidebarNav';
-import { usePreference } from '../../hooks/usePreference';
+import { useLocalPreference } from '../../hooks/useLocalPreference';
 import { useNavLayout } from '../../hooks/useNavLayout';
 import { usePendingUpdates } from '../../hooks/useUpdateNotice';
 import { Tooltip } from './Tooltip';
@@ -326,6 +328,7 @@ function RouteView({ isWorkspace, children }: { readonly isWorkspace: boolean; r
 
 export const AppLayout: React.FC = () => {
   const t = useT();
+  const direction = useDirection();
   const toast = useToast();
   const rawNavigate = useNavigate();
   const { navigateTo, isPending: isNavigationPending } = useTransitionNavigate(rawNavigate, consoleRouteRegistry);
@@ -335,13 +338,12 @@ export const AppLayout: React.FC = () => {
   const routeContext = React.useContext(UNSAFE_RouteContext);
   const queryClient = useQueryClient();
   const timeZone = useTimeZone();
-  const sidebarPreference = usePreference('omc_sidebar_collapsed', false, parseSidebarCollapsed);
+  const sidebarPreference = useLocalPreference('omc_sidebar_collapsed', false, parseSidebarCollapsed);
   const isCollapsed = sidebarPreference.value;
   const setIsCollapsed = (next: boolean) => {
-    // A toggle derived from the fallback must not overwrite a stored choice still being read.
     if (sidebarPreference.loaded) void sidebarPreference.set(next);
   };
-  const siderWidthPreference = usePreference<number>(SIDER_WIDTH_PREFERENCE, SIDER_WIDTH.default, parseSiderWidth);
+  const siderWidthPreference = useLocalPreference<number>(SIDER_WIDTH_PREFERENCE, SIDER_WIDTH.default, parseSiderWidth);
   const siderRef = React.useRef<HTMLElement>(null);
   const [searchSlot, setSearchSlot] = React.useState<HTMLElement | null>(null);
   const [searchResultsSlot, setSearchResultsSlot] = React.useState<HTMLElement | null>(null);
@@ -594,7 +596,7 @@ export const AppLayout: React.FC = () => {
 
   const logoutMutation = useMutation({
     mutationFn: api.logout,
-    onSuccess: () => {
+    onSuccess: async () => {
       isLoggingOutRef.current = true;
       if (scrollSaveTimerRef.current !== null) {
         window.clearTimeout(scrollSaveTimerRef.current);
@@ -603,6 +605,7 @@ export const AppLayout: React.FC = () => {
       pendingBootScrollRef.current = null;
       clearMirroredCPAMCCredential();
       clearReloadRecoveryState();
+      await clearPersistedQueryCache();
       window.location.reload();
     },
     onError: (err: Error) => toast.error(t('shell.logout_failed', { msg: err.message })),
@@ -738,7 +741,7 @@ export const AppLayout: React.FC = () => {
   // Which groups are folded is the operator's, per account. Arriving on a page in a folded group -
   // by a link, the address bar or the collapsed rail's flyout - opens that group once so the rail
   // shows where they are; folding it again afterwards holds until they go somewhere else.
-  const foldPreference = usePreference<readonly string[]>(NAV_FOLDED_PREFERENCE, DEFAULT_FOLDED_NAV, parseFoldedNavGroups);
+  const foldPreference = useLocalPreference<readonly string[]>(NAV_FOLDED_PREFERENCE, DEFAULT_FOLDED_NAV, parseFoldedNavGroups);
   const foldedGroups = foldPreference.value;
   const setFoldedGroups = foldPreference.set;
   const foldedSet = React.useMemo(() => new Set(foldedGroups), [foldedGroups]);
@@ -861,7 +864,7 @@ export const AppLayout: React.FC = () => {
     );
     if (!isCollapsedRail) return button;
     return (
-      <Tooltip key={entry.key} placement="right" title={accessibleLabel}>
+      <Tooltip key={entry.key} placement={direction === 'rtl' ? 'left' : 'right'} title={accessibleLabel}>
         {button}
       </Tooltip>
     );
@@ -1039,7 +1042,7 @@ export const AppLayout: React.FC = () => {
           and the handle both read. */}
       {!isMobile && !isCollapsed && siderWidthPreference.loaded && (
         <PanelResizeHandle
-          edge="right"
+          edge="end"
           liveProperty="--sider-live"
           panel={() => siderRef.current}
           label={t('header.resize_sidebar')}
@@ -1055,10 +1058,10 @@ export const AppLayout: React.FC = () => {
           <div className="app-header-frame">
             <div className="app-header-left">
               {isMobile ? (
-                <Button variant="ghost" icon={<MenuUnfoldOutlined />} onClick={() => setIsMobileNavOpen(true)} aria-label={t('header.open_nav')} />
+                <Button variant="ghost" icon={<MenuUnfoldOutlined className="rtl-mirror" />} onClick={() => setIsMobileNavOpen(true)} aria-label={t('header.open_nav')} />
               ) : (
                 <Tooltip title={isCollapsed ? t('header.expand_sidebar') : t('header.collapse_sidebar')}>
-                  <Button variant="ghost" icon={isCollapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />} onClick={() => setIsCollapsed(!isCollapsed)} disabled={!sidebarPreference.loaded} aria-label={t(isCollapsed ? 'header.expand_sidebar' : 'header.collapse_sidebar')} />
+                  <Button variant="ghost" icon={isCollapsed ? <MenuUnfoldOutlined className="rtl-mirror" /> : <MenuFoldOutlined className="rtl-mirror" />} onClick={() => setIsCollapsed(!isCollapsed)} disabled={!sidebarPreference.loaded} aria-label={t(isCollapsed ? 'header.expand_sidebar' : 'header.collapse_sidebar')} />
                 </Tooltip>
               )}
               {isNamedInTopBar && (
@@ -1155,7 +1158,7 @@ export const AppLayout: React.FC = () => {
           }}
         >
           <SheetContent
-            side="left"
+            side="start"
             surface="ground"
             style={{ width: 'min(320px, 86vw)' }}
             className="mobile-nav-drawer"

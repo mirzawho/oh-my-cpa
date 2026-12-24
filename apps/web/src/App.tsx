@@ -46,12 +46,14 @@ import {
 } from './routePages';
 import { ThemeProvider, ThemeServerSync } from './shared/theme/ThemeContext';
 import { I18nProvider } from './shared/i18n';
+import { ConsoleDirectionProvider } from './shared/i18n/ConsoleDirectionProvider';
 import { TokenDisplayProvider } from './shared/types/tokenDisplayContext';
 import { useScrollSmoothing } from './shared/hooks/useScrollSmoothing';
 import { MotionPreferenceSync, MotionProvider } from './shared/hooks/useReducedMotionPreference';
 import { useConsoleFonts } from './shared/hooks/useFonts';
 import { DEFAULT_SWR_STALE_TIME_MS } from './shared/api/queryKeys';
 import { hydrateBootstrapCache } from './shared/api/bootstrap';
+import { armAuthenticatedQueryPersistence, hydrateShellQueryCache } from './shared/api/queryPersistence';
 import { currentConsolePathname, prefetchLandingRouteData, preloadBootChunks, warmRouteIntent } from './routePreload';
 import { getTimeZone } from './shared/utils/time';
 import { useEventSource } from './shared/hooks/useEventSource';
@@ -71,9 +73,12 @@ const queryClient = new QueryClient({
 });
 
 // Synchronously seed preferences, timezone, health, plugins, updates, repository, pricing
-// attention, and identity directory from the server-embedded secret-free HTML bootstrap snapshot,
-// then kick off landing-route chunks and read-only telemetry before React mounts.
+// attention, and identity directory from the server-embedded secret-free HTML bootstrap snapshot
+// (falling back to the allowlisted shell localStorage mirror for instant frame-0 paint),
+// then kick off landing-route chunks, async IndexedDB hydration, and read-only telemetry before React mounts.
 if (hydrateBootstrapCache(queryClient)) {
+  hydrateShellQueryCache(queryClient);
+  armAuthenticatedQueryPersistence(queryClient);
   const pathname = currentConsolePathname();
   const search = typeof window !== 'undefined' ? window.location.search : '';
   preloadBootChunks(pathname);
@@ -84,9 +89,11 @@ if (hydrateBootstrapCache(queryClient)) {
 export const App: React.FC = () => (
   <QueryClientProvider client={queryClient}>
     <I18nProvider>
-      <ThemeProvider>
-        <ThemedShell />
-      </ThemeProvider>
+      <ConsoleDirectionProvider>
+        <ThemeProvider>
+          <ThemedShell />
+        </ThemeProvider>
+      </ConsoleDirectionProvider>
     </I18nProvider>
   </QueryClientProvider>
 );
